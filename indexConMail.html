@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Nos vemos hoy?</title>
+<style>
+body{margin:0;font-family:system-ui,Arial;background:#f4f4f4;display:flex;align-items:center;justify-content:center;height:100vh}
+.card{background:#fff;padding:32px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.15);width:min(92%,460px);text-align:center}
+h1,h2{color:#333}button{margin:10px;padding:14px 20px;border:none;border-radius:10px;font-size:16px;cursor:pointer;transition:.2s}
+#si,.opt{background:#222;color:#fff}#no{background:#ddd}.opt{display:block;width:100%}
+small{color:#ddd}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init({publicKey:"W0q5DhQQLkHGV08B8"});</script>
+</head>
+<body>
+<div class="card">
+<h1>¿Nos vemos hoy?</h1>
+<div id="app">
+<button id="si">Sí</button>
+<button id="no">No</button>
+</div>
+</div>
+<script>
+const app=document.getElementById("app");
+const no=document.getElementById("no");
+no.onmouseover=()=>{
+ no.style.position="relative";
+ no.style.left=(Math.random()*220-110)+"px";
+ no.style.top=(Math.random()*120-60)+"px";
+};
+document.getElementById("si").onclick=()=>app.innerHTML=`
+<h2>¿Dónde?</h2>
+<button class="opt" onclick="miCasa()">🏠 Mi casa</button>
+<button class="opt" onclick="tuCasa()">🏡 Tu casa</button>`;
+function miCasa(){
+app.innerHTML=`
+<h2>Mi casa</h2>
+<button class="opt" onclick="finalizar('Mi casa','Comer sopa de zapallo y te quedás (Pago el Uber para que vengas)')">🍲 Comer sopa de zapallo y te quedás<br><small>(Pago el Uber para que vengas)</small></button>
+<button class="opt" onclick="finalizar('Mi casa','Te vas (Pago ambos Ubers yo)')">🚕 Te vas<br><small>(Pago ambos Ubers yo)</small></button>`;
+}
+function tuCasa(){
+app.innerHTML=`
+<h2>Tu casa</h2>
+<button class="opt" onclick="finalizar('Tu casa','Llevo todo cocinado (Voy y vuelvo, depende de vos)')">🍝 Llevo todo cocinado<br><small>(Voy y vuelvo, depende de vos)</small></button>
+<button class="opt" onclick="finalizar('Tu casa','Cocinamos ahí (Voy y vuelvo, depende de vos)')">👩‍🍳 Cocinamos ahí<br><small>(Voy y vuelvo, depende de vos)</small></button>`;
+}
+function enviarRespuesta(lugar,plan){
+ emailjs.send("service_87kx1la","template_nmb0k7h",{lugar:lugar,plan:plan})
+ .then(()=>console.log("Correo enviado"))
+ .catch(err=>console.error(err));
+}
+function finalizar(lugar,plan){
+ enviarRespuesta(lugar,plan);
+ app.innerHTML=`<h2>¡Perfecto! 🎉</h2><p>Ya quedó registrada tu elección.</p>`;
+}
+</script>
+</body>
+</html>
